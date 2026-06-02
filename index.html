@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Portfolio Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1F1F22;
+            --bg-card: #0D0D0D;
+            --bg-card-secondary: #171717;
+            --accent-primary: #B7FF1A;
+            --accent-green: #76FF5A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --border-radius: 24px;
+            --border-radius-pill: 50px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-card);
+            padding: 30px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #1F1F22;
+        }
+
+        .welcome-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .welcome-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .welcome-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: var(--border-radius-pill);
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            background-color: var(--text-primary);
+            color: var(--bg-card);
+        }
+
+        .nav-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 15px 0;
+        }
+
+        .pocket-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pocket-title {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pocket-item {
+            padding: 12px 16px;
+            background-color: var(--bg-card-secondary);
+            border-radius: var(--border-radius);
+            font-size: 13px;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .pocket-item:hover {
+            background-color: rgba(183, 255, 26, 0.1);
+        }
+
+        .plus-button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            color: var(--bg-card);
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .plus-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background-color: var(--bg-card);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .geo-logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border-radius: var(--border-radius-pill);
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-tab.active {
+            background-color: var(--accent-primary);
+            color: var(--bg-card);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 10px;
+            height: 10px;
+            background-color: #FF4444;
+            border-radius: 50%;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-card);
+            cursor: pointer;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* Performance Chart Card */
+        .performance-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(30, 30, 30, 0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 255, 26, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-legend {
+            display: flex;
+            gap: 20px;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.gains {
+            background-color: var(--accent-green);
+        }
+
+        .legend-dot.losses {
+            background-color: #4A7C7E;
+        }
+
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .chart-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 24px;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(180deg, var(--accent-green), #5fb049);
+            transition: all 0.3s ease;
+        }
+
+        .bar.loss {
+            background: linear-gradient(180deg, #4A7C7E, #2A4C4E);
+        }
+
+        .bar-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .chart-grid {
+            display: flex;
+            gap: 1px;
+            opacity: 0.1;
+            margin: 15px 0;
+        }
+
+        .grid-line {
+            flex: 1;
+            height: 1px;
+            background-color: var(--text-primary);
+        }
+
+        /* Headline Section */
+        .headline-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .main-headline {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(183, 255, 26, 0.2);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            color: var(--bg-card);
+        }
+
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Main Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-left h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 8px;
+        }
+
+        .breadcrumb span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            padding: 10px 18px;
+            background-color: var(--bg-card-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-pill);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: var(--bg-card);
+            border-color: rgba(183, 255, 26, 0.3);
+        }
+
+        /* Asset Allocation Card */
+        .asset-allocation {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(30, 30, 30, 0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 255, 26, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header-with-value {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .header-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header-value {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .value-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .value-dropdown {
+            padding: 8px 16px;
+            background-color: var(--bg-card-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-pill);
+            color: var(--text-primary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .value-dropdown:hover {
+            background-color: var(--bg-card);
+            border-color: rgba(183, 255, 26, 0.3);
+        }
+
+        /* Bubble Matrix */
+        .bubble-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .matrix-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .row-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            min-width: 80px;
+        }
+
+        .bubbles {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bubble {
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(183, 255, 26, 0.3), rgba(118, 255, 90, 0.3));
+            border: 1px solid rgba(183, 255, 26, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .bubble:hover {
+            background: linear-gradient(135deg, rgba(183, 255, 26, 0.5), rgba(118, 255, 90, 0.5));
+            transform: scale(1.1);
+        }
+
+        .bubble.small {
+            width: 28px;
+            height: 28px;
+            font-size: 9px;
+        }
+
+        .bubble.medium {
+            width: 40px;
+            height: 40px;
+            font-size: 10px;
+        }
+
+        .bubble.large {
+            width: 52px;
+            height: 52px;
+            font-size: 11px;
+        }
+
+        .day-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Bottom Grid */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(30, 30, 30, 0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 255, 26, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .promo-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            color: var(--bg-card);
+            border: none;
+            border-radius: var(--border-radius-pill);
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .promo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(183, 255, 26, 0.3);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent-primary);
+            color: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: var(--border-radius-pill);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .wave-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 100%;
+            opacity: 0.1;
+            color: var(--text-primary);
+            font-size: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        .earnings-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(30, 30, 30, 0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 255, 26, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .earnings-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .earnings-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .earnings-growth {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* Portfolio Report Card */
+        .portfolio-report {
+            background: linear-gradient(135deg, rgba(118, 255, 90, 0.15), rgba(183, 255, 26, 0.1));
+            border: 1px solid rgba(183, 255, 26, 0.2);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .report-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .report-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .report-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .report-btn:hover {
+            background-color: rgba(183, 255, 26, 0.2);
+            border-color: rgba(183, 255, 26, 0.3);
+        }
+
+        .report-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .liquid-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(118, 255, 90, 0.2), transparent);
+            border-radius: 50%;
+            filter: blur(30px);
+        }
+
+        /* Crypto Holdings */
+        .holdings-section {
+            margin-top: 40px;
+        }
+
+        .holdings-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .holdings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .holding-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(30, 30, 30, 0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 255, 26, 0.1);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .holding-card:hover {
+            border-color: rgba(183, 255, 26, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .holding-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .holding-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .holding-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-card);
+            font-size: 14px;
+        }
+
+        .holding-symbol {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .holding-change {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .holding-change.negative {
+            color: #FF6B6B;
+        }
+
+        .holding-amount {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .holding-percent {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(183, 255, 26, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(183, 255, 26, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1440px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                flex-direction: row;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .content {
+                padding: 30px;
+            }
+
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .holdings-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">◆</div>
+                <span>CryptoHub</span>
+            </div>
+
+            <div class="welcome-section">
+                <div class="welcome-title">Welcome Back, John!</div>
+                <div class="welcome-subtitle">Current summary of your crypto portfolio</div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-item active">
+                    <span>📊</span> Overview
+                </div>
+                <div class="nav-item">
+                    <span>💼</span> Wallet Statement
+                </div>
+                <div class="nav-item">
+                    <span>📈</span> Portfolio Projection
+                </div>
+                <div class="nav-item">
+                    <span>👤</span> Account
+                </div>
+            </nav>
+
+            <div class="nav-divider"></div>
+
+            <div class="pocket-section">
+                <div class="pocket-title">Pocket</div>
+                <div class="pocket-item">
+                    <span>Staked Rewards</span>
+                    <button class="plus-button">+</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-nav">
+                <div class="nav-logo">
+                    <div class="geo-logo">◇</div>
+                    CryptoHub
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active">Overview</button>
+                    <button class="nav-tab">Investments</button>
+                    <button class="nav-tab">Savings</button>
+                    <button class="nav-tab">Income</button>
+                    <button class="nav-tab">Activity</button>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="icon-btn">⚙️</button>
+                    <button class="icon-btn">
+                        🔔
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="user-avatar">JD</div>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div class="content">
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <!-- Performance Chart -->
+                    <div class="performance-card">
+                        <div class="card-header">
+                            <div class="card-title">Monthly Portfolio Performance</div>
+                            <div class="card-legend">
+                                <div class="legend-item">
+                                    <div class="legend-dot gains"></div>
+                                    <span>Gains</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-dot losses"></div>
+                                    <span>Losses</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 120px;"></div>
+                                <div class="bar-label">Jan</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 95px;"></div>
+                                <div class="bar-label">Feb</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar loss" style="height: 60px;"></div>
+                                <div class="bar-label">Mar</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 140px;"></div>
+                                <div class="bar-label">Apr</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 110px;"></div>
+                                <div class="bar-label">May</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 130px;"></div>
+                                <div class="bar-label">Jun</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 100px;"></div>
+                                <div class="bar-label">Jul</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar loss" style="height: 70px;"></div>
+                                <div class="bar-label">Aug</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 125px;"></div>
+                                <div class="bar-label">Sep</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 135px;"></div>
+                                <div class="bar-label">Oct</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 115px;"></div>
+                                <div class="bar-label">Nov</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar" style="height: 145px;"></div>
+                                <div class="bar-label">Dec</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-grid">
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Headline Section -->
+                    <div class="headline-section">
+                        <h1 class="main-headline">Optimize Your Crypto Portfolio — Track, Diversify, Succeed!</h1>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-content">
+                                    <div class="stat-label">Portfolio Growth</div>
+                                    <div class="stat-value">24%</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📊</div>
+                                <div class="stat-content">
+                                    <div class="stat-label">Active Trades</div>
+                                    <div class="stat-value">89</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-content">
+                                    <div class="stat-label">Total Profit</div>
+                                    <div class="stat-value">$12,345</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Header -->
+                <section class="dashboard-header">
+                    <div class="header-left">
+                        <h2>Portfolio Overview</h2>
+                        <div class="breadcrumb">
+                            <span>Overview</span>
+                            <span>›</span>
+                            <span style="color: var(--text-primary);">All Reports</span>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn">⏱️ Activity</button>
+                        <button class="control-btn">📝 Journal</button>
+                        <button class="control-btn">📄 Document</button>
+                        <button class="control-btn">🔍 Filter</button>
+                        <button class="control-btn">⚙️ Settings</button>
+                    </div>
+                </section>
+
+                <!-- Asset Allocation Card -->
+                <section class="asset-allocation">
+                    <div class="card-header-with-value">
+                        <div class="header-info">
+                            <h3>Asset Allocation</h3>
+                        </div>
+                        <div class="header-value">
+                            <div class="value-amount">$17.3K</div>
+                            <select class="value-dropdown">
+                                <option>Weekly</option>
+                                <option>Monthly</option>
+                                <option>Yearly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bubble-matrix">
+                        <div class="matrix-row">
+                            <div class="row-label">Bitcoin</div>
+                            <div class="bubbles">
+                                <div class="bubble large"></div>
+                                <div class="bubble large"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble small"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble large"></div>
+                                <div class="bubble medium"></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 15px; justify-content: space-between; margin: 15px 0; opacity: 0.5;">
+                            <div style="text-align: center; flex: 1;"><div class="day-label">M</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">T</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">W</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">T</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">F</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">S</div></div>
+                            <div style="text-align: center; flex: 1;"><div class="day-label">S</div></div>
+                        </div>
+
+                        <div class="matrix-row">
+                            <div class="row-label">Ethereum</div>
+                            <div class="bubbles">
+                                <div class="bubble medium"></div>
+                                <div class="bubble large"></div>
+                                <div class="bubble large"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble small"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble large"></div>
+                            </div>
+                        </div>
+
+                        <div class="matrix-row">
+                            <div class="row-label">Altcoins</div>
+                            <div class="bubbles">
+                                <div class="bubble small"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble small"></div>
+                                <div class="bubble large"></div>
+                                <div class="bubble medium"></div>
+                                <div class="bubble small"></div>
+                                <div class="bubble medium"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom Grid -->
+                <div class="bottom-grid">
+                    <!-- Promo Banner -->
+                    <div class="promo-banner">
+                        <div class="discount-badge">+15%</div>
+                        <div class="wave-bg">〜〜〜</div>
+                        <div class="promo-content">
+                            <div class="promo-title">Join Our Crypto Mastery Class</div>
+                            <button class="promo-btn">
+                                Join Class →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Earnings Card -->
+                    <div class="earnings-card">
+                        <div class="earnings-label">Today's Earnings</div>
+                        <div class="earnings-value">$532,921</div>
+                        <div class="earnings-growth">
+                            ↑ +73%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Report Card -->
+                <section class="portfolio-report">
+                    <div class="report-header">
+                        <div>
+                            <div class="report-title">Portfolio Report</div>
+                            <div class="report-subtitle">Generate and download a detailed report</div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="report-btn">📥</button>
+                            <button class="report-btn">⚙️</button>
+                            <button class="report-btn">•••</button>
+                        </div>
+                    </div>
+                    <div class="liquid-bg"></div>
+                    <div class="report-content">
+                        <p style="font-size: 14px; color: var(--text-secondary); margin-top: 20px;">Last generated: June 2, 2026 • Format: PDF, Excel</p>
+                    </div>
+                </section>
+
+                <!-- Crypto Holdings -->
+                <section class="holdings-section">
+                    <h2 class="holdings-title">Top Crypto Holdings</h2>
+                    <div class="holdings-grid">
+                        <div class="holding-card">
+                            <div class="holding-header">
+                                <div class="holding-name">
+                                    <div class="holding-icon">₿</div>
+                                    <div class="holding-symbol">BTC</div>
+                                </div>
+                                <div class="holding-change">↑ +12.5%</div>
+                            </div>
+                            <div class="holding-amount">$45,234</div>
+                            <div class="holding-percent">2.45 BTC</div>
+                        </div>
+
+                        <div class="holding-card">
+                            <div class="holding-header">
+                                <div class="holding-name">
+                                    <div class="holding-icon">Ξ</div>
+                                    <div class="holding-symbol">ETH</div>
+                                </div>
+                                <div class="holding-change">↑ +8.3%</div>
+                            </div>
+                            <div class="holding-amount">$28,456</div>
+                            <div class="holding-percent">12.3 ETH</div>
+                        </div>
+
+                        <div class="holding-card">
+                            <div class="holding-header">
+                                <div class="holding-name">
+                                    <div class="holding-icon">◆</div>
+                                    <div class="holding-symbol">SOL</div>
+                                </div>
+                                <div class="holding-change negative">↓ -5.2%</div>
+                            </div>
+                            <div class="holding-amount">$15,678</div>
+                            <div class="holding-percent">234 SOL</div>
+                        </div>
+
+                        <div class="holding-card">
+                            <div class="holding-header">
+                                <div class="holding-name">
+                                    <div class="holding-icon">◇</div>
+                                    <div class="holding-symbol">ADA</div>
+                                </div>
+                                <div class="holding-change">↑ +3.8%</div>
+                            </div>
+                            <div class="holding-amount">$12,340</div>
+                            <div class="holding-percent">5,678 ADA</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
